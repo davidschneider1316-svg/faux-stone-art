@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#f5f3ee" />
+    <meta name="description" content="A private, teaching-first field guide for faux stone, foam carving, cement finishes, texture, color, molds, and LED art." />
+    <title>StoneCraft Studio</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar" id="sidebar">
+        <a class="brand" href="#home" aria-label="StoneCraft Studio home">
+          <span class="brand-mark"><span></span><span></span><span></span></span>
+          <span><b>STONECRAFT</b><small>STUDIO</small></span>
+        </a>
+        <div class="workspace-label">FIELD GUIDE</div>
+        <nav class="nav-list" aria-label="Main navigation">
+          <button class="nav-item active" data-page="home"><span class="nav-icon">⌂</span>My field guide</button>
+          <button class="nav-item" data-page="learn"><span class="nav-icon">▤</span>Learning path</button>
+          <button class="nav-item" data-page="gallery"><span class="nav-icon">▧</span>Artist gallery</button>
+          <button class="nav-item" data-page="artists"><span class="nav-icon">◉</span>Artist study</button>
+          <button class="nav-item" data-page="image-study"><span class="nav-icon">⌕</span>Image breakdown</button>
+          <button class="nav-item" data-page="budget-builds"><span class="nav-icon">✦</span>Budget builds</button>
+          <button class="nav-item" data-page="techniques"><span class="nav-icon">▧</span>Textures & techniques</button>
+          <button class="nav-item" data-page="style-atlas"><span class="nav-icon">✧</span>Style atlas</button>
+          <button class="nav-item" data-page="relief-studio"><span class="nav-icon">✎</span>Relief design studio</button>
+          <button class="nav-item" data-page="stucco"><span class="nav-icon">▤</span>Stucco & patterns</button>
+          <button class="nav-item" data-page="lighting"><span class="nav-icon">☼</span>Professional lighting</button>
+          <button class="nav-item" data-page="design-desk"><span class="nav-icon">⌑</span>Design & specs</button>
+          <button class="nav-item" data-page="pro-field-guide"><span class="nav-icon">✓</span>Pro field standards</button>
+          <button class="nav-item" data-page="materials"><span class="nav-icon">◇</span>Materials & tools</button>
+          <button class="nav-item" data-page="colorlab"><span class="nav-icon">◍</span>Color lab & batch log</button>
+          <button class="nav-item" data-page="molds"><span class="nav-icon">◈</span>Molds & texture atlas</button>
+          <button class="nav-item" data-page="sandbox"><span class="nav-icon">▣</span>Wall photo sandbox</button>
+          <button class="nav-item" data-page="library"><span class="nav-icon">◉</span>Videos to study</button>
+          <button class="nav-item" data-page="projects"><span class="nav-icon">▣</span>My project notes <span class="nav-count" id="project-count">0</span></button>
+        </nav>
+        <div class="sidebar-bottom">
+          <div class="offline-card"><span class="status-dot"></span><div><b>Private workspace</b><small>Saved on this device</small></div></div>
+          <button class="nav-item" data-page="settings"><span class="nav-icon">⚙</span>Sources & settings</button>
+          <div class="profile"><div class="avatar">SC</div><div><b>My workshop</b><small>Personal workspace</small></div><span class="more">···</span></div>
+        </div>
+      </aside>
+
+      <main class="main-area">
+        <header class="topbar">
+          <button class="mobile-menu" id="mobile-menu" aria-label="Open navigation">☰</button>
+          <div class="breadcrumbs"><span>Workspace</span><span class="crumb-sep">/</span><b id="crumb-current">Overview</b></div>
+          <div class="top-actions"><span class="today-label" id="today-label"></span><button class="icon-button" id="search-open" aria-label="Search">⌕</button><button class="avatar avatar-small" data-page="settings" aria-label="Settings">SC</button></div>
+        </header>
+        <div id="page-content" class="page-content"></div>
+      </main>
+    </div>
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <dialog id="project-dialog" class="modal">
+      <form method="dialog" id="project-form">
+        <div class="modal-head"><div><div class="eyebrow">PROJECT SETUP</div><h2>Start a project</h2></div><button class="icon-button close-modal" aria-label="Close">×</button></div>
+        <label>Project name<input name="name" required placeholder="e.g. Entryway stone feature" /></label>
+        <div class="field-row"><label>Project type<select name="type"><option>Faux-stone wall</option><option>Foam fabrication</option><option>Carved cement finish</option><option>Scenic rockwork</option><option>Concrete sculpture</option></select></label><label>Stage<select name="stage"><option>Planning</option><option>Practice</option><option>In progress</option><option>Complete</option></select></label></div>
+        <div class="field-row"><label>Width (ft)<input type="number" name="width" min="0" step="0.1" value="8" /></label><label>Height (ft)<input type="number" name="height" min="0" step="0.1" value="8" /></label></div>
+        <label>Notes<textarea name="notes" rows="3" placeholder="Substrate, finish idea, lighting... "></textarea></label>
+        <div class="modal-actions"><button type="button" class="button button-quiet close-modal">Cancel</button><button value="save" class="button button-dark">Create project <span>→</span></button></div>
+      </form>
+    </dialog>
+    <dialog id="search-dialog" class="modal search-modal">
+      <form method="dialog"><div class="search-input"><span>⌕</span><input id="global-search" placeholder="Search projects, lessons, products…" /><button class="icon-button close-modal">×</button></div></form>
+      <div id="search-results" class="search-results"></div>
+    </dialog>
+    <script src="lesson-guides.js"></script>
+    <script src="artist-studies.js"></script>
+    <script src="artist-gallery.js"></script>
+    <script src="inspiration-gallery.js"></script>
+    <script src="photo-shelf.js"></script>
+    <script src="process-trail.js"></script>
+    <script src="stucco-guide.js"></script>
+    <script src="material-visuals.js"></script>
+    <script src="style-atlas.js"></script>
+    <script src="relief-studio.js"></script>
+    <script src="pro-field-guide.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>
